@@ -6,11 +6,12 @@ import (
 	_ "html"
 	"log"
 	"sync"
+	"io/ioutil"
 )
 
 func main() {
 	println("server is running")
-    log.Fatal(http.ListenAndServe(":8080", new(serverHandler)))
+    log.Fatal(http.ListenAndServe(":80", new(serverHandler)))
 }
 
 
@@ -37,8 +38,11 @@ func (s *serverHandler) ServeHTTP(rw http.ResponseWriter , r *http.Request) {
 
 		rw.Write([]byte(santaHtml))
 	}
-	case "qr": {
+	case "/qr": {
 		s.stat.qr_requests++
+
+		bytes, _ := ioutil.ReadFile("qr.png")
+		rw.Write(bytes)
 	}
 	}
 

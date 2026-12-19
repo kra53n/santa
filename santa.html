@@ -202,19 +202,20 @@ resize(); addEventListener('resize', resize);
    1) localStorage (загружен Сантой на этом устройстве)
    2) ссылка из localStorage «santa_qr_url» (хостится файлом)
    3) qr.png рядом со страницей — положи файл с таким именем в папку сайта */
-async function loadQR(){
-  const img = document.getElementById('qrimg');
-  const saved = localStorage.getItem('santa_qr');
-  if (saved){ img.src = saved; setDate(); return; }
-  const url = localStorage.getItem('santa_qr_url') || 'qr.png';
-  try {
-    const r = await fetch(url + '?v=' + Date.now(), {cache:'no-store'});
-    if (r.ok){ img.src = url; setDate(); return; }
-  } catch(e){}
-  img.removeAttribute('src');
-  document.getElementById('qrnote').innerHTML =
-    '⚠️ QR ещё не загружен. Санта должен нажать 🎅 в углу и добавить картинку.';
-}
+  async function loadQR(){
+	  const img = document.getElementById('qrimg');
+	  try {
+		  const r = await fetch("/qr", {cache:'no-store'});
+		  if (!r.ok) return;
+		  const blob = await r.blob();
+		  const objURL = URL.createObjectURL(blob);
+		  img.src = objURL;
+		  return;
+	  } catch(e) {
+	  }
+	  // document.getElementById('qrnote').innerHTML = '⚠️ QR ещё не загружен :(';
+  }
+  
 function setDate(){
   // i dont really think we should save the date like this
   return;
