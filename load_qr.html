@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+  <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>Загрузка кьюара ⬆️</title>
+  </head>
+  
+  <body>
+	<form>
+	  Load QR
+	  <input type="file" name="uploadQR" id="uploadQR">
+	  <img id="previewQR" alt="previewQR" style="max-width: 300px; display: none;">
+	</form>
+  </body>
+</html>
+
+<script>
+  const input = document.getElementById("uploadQR");
+  const preview = document.getElementById("previewQR");
+
+  input.addEventListener("change", async (e) => {
+	  const file = e.target.files[0];
+	  if (!file) return;
+
+	  const url = URL.createObjectURL(file);
+	  preview.src = url;
+	  preview.style.display = "block";
+	  preview.onload = () => URL.revokeObjectURL(url);
+
+	  data = new FormData();
+	  data.append("qr_img", file);
+	  console.log(data);
+
+	  const resp = await fetch(
+		  "/load/qr",
+		  {
+			  method: "POST",
+			  body: data
+		  }
+	  );
+  })
+</script>
